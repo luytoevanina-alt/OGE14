@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ №14 · Прогрессии · Тренажёр</title>
+<style>
+  :root{
+    --bg: #f4f7fb;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent2: #f59e0b;
+    --violet: #8b5cf6;
+    --pink: #ec4899;
+    --green: #10b981;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(31,41,55,.08);
+    --grid: rgba(37,99,235,.07);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #e0ecff 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #ffe8c7 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:28px 18px 60px;
+  }
+  header{
+    max-width:1320px; margin:0 auto 24px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 6px; font-size:clamp(22px,2.4vw,34px);
+    letter-spacing:.3px;
+  }
+  header h1 span{
+    background:linear-gradient(90deg,var(--accent),var(--violet),var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p{margin:0; color:var(--muted); font-size:16px}
+  .variants{
+    max-width:1320px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:28px;
+  }
+  @media (max-width: 980px){
+    .variants{grid-template-columns:1fr}
+  }
+  .variant{
+    background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+    border:1px solid #e5eaf2;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px 20px 14px;
+    position:relative;
+    overflow:hidden;
+  }
+  .variant::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:6px;
+    background:linear-gradient(90deg,var(--accent),var(--violet),var(--pink),var(--accent2));
+    background-size:300% 100%;
+    animation: shine 8s linear infinite;
+  }
+  @keyframes shine{to{background-position:300% 0}}
+  .variant h2{
+    margin:6px 0 18px; font-size:20px; display:flex; align-items:center; gap:10px;
+  }
+  .variant h2 .badge{
+    font-size:13px; font-weight:600; color:#fff; background:linear-gradient(135deg,var(--accent),var(--violet));
+    padding:4px 10px; border-radius:999px;
+  }
+  .task{
+    border:1px solid #e8edf5; border-radius:14px;
+    padding:14px 14px 12px; margin-bottom:16px;
+    background:#fff;
+    position:relative;
+  }
+  .task .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%;
+    background:#eef4ff; color:var(--accent); font-weight:700; font-size:14px;
+    margin-right:8px; flex:none;
+  }
+  .task .head{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .task .text{font-size:15px; line-height:1.5}
+  .task .text b{color:#111}
+  .sticker{
+    float:right; margin:0 0 6px 10px;
+    font-size:22px; line-height:1;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.08));
+    transform:rotate(-6deg);
+    user-select:none;
+  }
+  .solution{
+    width:100%;
+    min-height:200px; /* Увеличено поле для решения */
+    border:1px solid #dbe3ef;
+    border-radius:10px;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      #fcfdff;
+    background-size: 24px 24px, 24px 24px, auto;
+    padding:10px 12px;
+    font-size:15px;
+    color:var(--ink);
+    resize:vertical;
+    outline:none;
+  }
+  .solution:focus{
+    border-color:#93b4ff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+  .actions{display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap}
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    padding:9px 16px; border-radius:10px;
+    font-weight:600; font-size:14px;
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--violet));
+    box-shadow:0 6px 14px rgba(37,99,235,.25);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px); box-shadow:0 8px 18px rgba(37,99,235,.32)}
+  .btn:active{transform:translateY(0)}
+  .answer{
+    display:none;
+    align-items:center; gap:8px;
+    background:#ecfdf5; color:#065f46;
+    border:1px dashed #6ee7b7;
+    padding:7px 12px; border-radius:10px;
+    font-weight:700; font-size:15px;
+  }
+  .answer.show{display:inline-flex}
+  .answer .val{font-size:17px; color:#047857}
+  footer{
+    max-width:1320px; margin:34px auto 0; text-align:center; color:var(--muted); font-size:13px;
+  }
+  footer a{
+    color:var(--accent);
+    text-decoration:none;
+    border-bottom:1px dashed var(--accent);
+  }
+  footer a:hover{
+    text-decoration:underline;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ОГЭ · Задание <span>№14</span> · Прогрессии</h1>
+  <p>Арифметическая и геометрическая прогрессии. Реши и сверь ответ.</p>
+</header>
+
+<div class="variants">
+
+  <!-- ================= ВАРИАНТ 1 ================= -->
+  <section class="variant">
+    <h2><span class="badge">Вариант 1</span></h2>
+
+    <!-- 1: Задание 1, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">1</span>
+        <div class="text">
+          <span class="sticker">🏟️</span>
+          В амфитеатре 13 рядов. В первом ряду 22 места, а в каждом следующем на 3 места больше, чем в предыдущем. Сколько мест в одиннадцатом ряду амфитеатра?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="52">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">52</span></span>
+      </div>
+    </div>
+
+    <!-- 2: Задание 2, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">2</span>
+        <div class="text">
+          <span class="sticker">🌡️</span>
+          При проведении опыта вещество равномерно охлаждали в течение 10 минут. При этом каждую минуту температура вещества уменьшалась на 6 °С. Найдите температуру вещества (в градусах Цельсия) через 4 минуты после начала проведения опыта, если его начальная температура составляла –7 °С.
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="-31">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">-31</span></span>
+      </div>
+    </div>
+
+    <!-- 3: Задание 3, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">3</span>
+        <div class="text">
+          <span class="sticker">🚂</span>
+          Поезд начал движение от станции. За первую секунду состав сдвинулся на 0,6 м, а за каждую следующую секунду он проходил на 0,1 м больше, чем за предыдущую. Сколько метров состав прошёл за первые 7 секунд движения?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="6,3">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">6,3</span></span>
+      </div>
+    </div>
+
+    <!-- 4: Задание 4, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">4</span>
+        <div class="text">
+          <span class="sticker">🚗</span>
+          Водитель автомобиля начал торможение. За секунду после начала торможения автомобиль проехал 30 м, а за каждую следующую секунду он проезжал на 4 м меньше, чем за предыдущую. Сколько метров автомобиль прошёл за первые 5 секунд торможения?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="110">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">110</span></span>
+      </div>
+    </div>
+
+    <!-- 5: Задание 5, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">5</span>
+        <div class="text">
+          <span class="sticker">🎭</span>
+          В амфитеатре 14 рядов, причём в каждом следующем ряду на одно и то же число мест больше, чем в предыдущем. В пятом ряду 27 мест, а в восьмом ряду 36 мест. Сколько мест в последнем ряду амфитеатра?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="54">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">54</span></span>
+      </div>
+    </div>
+
+    <!-- 6: Задание 6, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">6</span>
+        <div class="text">
+          <span class="sticker">🪑</span>
+          В амфитеатре 10 рядов. В первом ряду 19 мест, а в каждом следующем на 3 места больше, чем в предыдущем. Сколько всего мест в амфитеатре?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="325">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">325</span></span>
+      </div>
+    </div>
+
+    <!-- 7: Задание 7, п.1 (ИСПРАВЛЕНО) -->
+    <div class="task">
+      <div class="head">
+        <span class="num">7</span>
+        <div class="text">
+          <span class="sticker">🛑</span>
+          Водитель автомобиля начал торможение. За секунду после начала торможения автомобиль проехал 24 м, а за каждую следующую секунду он проезжал на 8 м меньше, чем за предыдущую. Сколько метров автомобиль прошёл до полной остановки?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="48">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">48</span></span>
+      </div>
+    </div>
+
+    <!-- 8: Задание 8, п.1 (ИСПРАВЛЕНО) -->
+    <div class="task">
+      <div class="head">
+        <span class="num">8</span>
+        <div class="text">
+          <span class="sticker">🏀</span>
+          Каучуковый мячик с силой бросили на асфальт. Отскочив, мячик подпрыгнул на 4,8 м, а при каждом следующем прыжке он поднимался на высоту в два раза меньше предыдущей. При каком по счёту прыжке мячик в первый раз не достигнет высоты 10 см?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="7">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">7</span></span>
+      </div>
+    </div>
+
+    <!-- 9: Задание 9, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">9</span>
+        <div class="text">
+          <span class="sticker">☢️</span>
+          В ходе распада радиоактивного изотопа его масса уменьшается вдвое каждые 7 минут. В начальный момент масса изотопа составляла 160 мг. Найдите массу изотопа через 28 минут. Ответ дайте в миллиграммах.
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="10">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">10</span></span>
+      </div>
+    </div>
+
+    <!-- 10: Задание 10, п.1 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">10</span>
+        <div class="text">
+          <span class="sticker">🧫</span>
+          В ходе биологического эксперимента в чашку Петри с питательной средой поместили колонию микроорганизмов массой 18 мг. За каждые 20 минут масса колонии увеличивается в 3 раза. Найдите массу колонии микроорганизмов через 60 минут после начала эксперимента. Ответ дайте в миллиграммах.
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="486">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">486</span></span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= ВАРИАНТ 2 ================= -->
+  <section class="variant">
+    <h2><span class="badge">Вариант 2</span></h2>
+
+    <!-- 1: Задание 1, п.2 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">1</span>
+        <div class="text">
+          <span class="sticker">🏟️</span>
+          В амфитеатре 14 рядов. В первом ряду 20 мест, а в каждом следующем на 3 места больше, чем в предыдущем. Сколько мест в десятом ряду амфитеатра?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="47">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">47</span></span>
+      </div>
+    </div>
+
+    <!-- 2: Задание 2, п.2 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">2</span>
+        <div class="text">
+          <span class="sticker">🌡️</span>
+          При проведении опыта вещество равномерно охлаждали в течение 10 минут. При этом каждую минуту температура вещества уменьшалась на 7 °С. Найдите температуру вещества (в градусах Цельсия) через 5 минут после начала проведения опыта, если его начальная температура составляла –7 °С.
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="-42">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">-42</span></span>
+      </div>
+    </div>
+
+    <!-- 3: Задание 3, п.2 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">3</span>
+        <div class="text">
+          <span class="sticker">🚂</span>
+          Поезд начал движение от станции. За первую секунду состав сдвинулся на 0,3 м, а за каждую следующую секунду он проходил на 0,5 м больше, чем за предыдущую. Сколько метров состав прошёл за первые 9 секунд движения?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="20,7">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">20,7</span></span>
+      </div>
+    </div>
+
+    <!-- 4: Задание 4, п.2 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">4</span>
+        <div class="text">
+          <span class="sticker">🚗</span>
+          Водитель автомобиля начал торможение. За секунду после начала торможения автомобиль проехал 27 м, а за каждую следующую секунду он проезжал на 4 м меньше, чем за предыдущую. Сколько метров автомобиль прошёл за первые 6 секунд торможения?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="102">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">102</span></span>
+      </div>
+    </div>
+
+    <!-- 5: Задание 5, п.2 (ИСПРАВЛЕНО) -->
+    <div class="task">
+      <div class="head">
+        <span class="num">5</span>
+        <div class="text">
+          <span class="sticker">🎭</span>
+          В амфитеатре 17 рядов, причём в каждом следующем ряду на одно и то же число мест больше, чем в предыдущем. В седьмом ряду 38 мест, а в девятом ряду 42 места. Сколько мест в последнем ряду амфитеатра?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="58">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">58</span></span>
+      </div>
+    </div>
+
+    <!-- 6: Задание 6, п.2 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">6</span>
+        <div class="text">
+          <span class="sticker">🪑</span>
+          В амфитеатре 12 рядов. В первом ряду 20 мест, а в каждом следующем на 2 места больше, чем в предыдущем. Сколько всего мест в амфитеатре?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="372">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">372</span></span>
+      </div>
+    </div>
+
+    <!-- 7: Задание 7, п.2 (Оставлено 120, как вы просили) -->
+    <div class="task">
+      <div class="head">
+        <span class="num">7</span>
+        <div class="text">
+          <span class="sticker">🛑</span>
+          Водитель автомобиля начал торможение. За секунду после начала торможения автомобиль проехал 45 м, а за каждую следующую секунду он проезжал на 9 м меньше, чем за предыдущую. Сколько метров автомобиль прошёл до полной остановки?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="120">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">120</span></span>
+      </div>
+    </div>
+
+    <!-- 8: Задание 8, п.2 (Оставлено 6, как вы просили) -->
+    <div class="task">
+      <div class="head">
+        <span class="num">8</span>
+        <div class="text">
+          <span class="sticker">🏀</span>
+          Каучуковый мячик с силой бросили на асфальт. Отскочив, мячик подпрыгнул на 2,4 м, а при каждом следующем прыжке он поднимался на высоту в два раза меньше предыдущей. При каком по счёту прыжке мячик в первый раз не достигнет высоты 5 см?
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="6">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">6</span></span>
+      </div>
+    </div>
+
+    <!-- 9: Задание 9, п.2 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">9</span>
+        <div class="text">
+          <span class="sticker">☢️</span>
+          В ходе распада радиоактивного изотопа его масса уменьшается вдвое каждые 8 минут. В начальный момент масса изотопа составляла 320 мг. Найдите массу изотопа через 48 минут. Ответ дайте в миллиграммах.
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="5">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">5</span></span>
+      </div>
+    </div>
+
+    <!-- 10: Задание 10, п.2 -->
+    <div class="task">
+      <div class="head">
+        <span class="num">10</span>
+        <div class="text">
+          <span class="sticker">🧫</span>
+          В ходе биологического эксперимента в чашку Петри с питательной средой поместили колонию микроорганизмов массой 10 мг. За каждые 30 минут масса колонии увеличивается в 3 раза. Найдите массу колонии микроорганизмов через 150 минут после начала эксперимента. Ответ дайте в миллиграммах.
+        </div>
+      </div>
+      <textarea class="solution" placeholder="Запиши решение здесь…"></textarea>
+      <div class="actions">
+        <button class="btn" data-answer="2430">Сверить ответ</button>
+        <span class="answer">Ответ: <span class="val">2430</span></span>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  Тренажёр по заданию №14 ОГЭ · Арифметическая и геометрическая прогрессии ·
+  <a href="https://vk.ru/country_tutor" target="_blank" rel="noopener noreferrer">наша группа ВКонтакте</a>
+</footer>
+
+<script>
+  document.querySelectorAll('.task').forEach(task => {
+    const btn = task.querySelector('.btn');
+    const answer = task.querySelector('.answer');
+    const val = answer.querySelector('.val');
+    btn.addEventListener('click', () => {
+      val.textContent = btn.dataset.answer;
+      answer.classList.add('show');
+      btn.textContent = 'Ответ показан';
+      btn.disabled = true;
+      btn.style.opacity = '.7';
+      btn.style.cursor = 'default';
+      btn.style.boxShadow = 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
